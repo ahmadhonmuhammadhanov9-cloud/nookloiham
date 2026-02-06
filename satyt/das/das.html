@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasturchi Kabineti - LocalStorage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #1abc9c;
+            --danger-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            min-height: 100vh;
+            transition: background-color 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Kirish sahifasi */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+        }
+
+        .login-container.hidden {
+            display: none;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .login-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            font-size: 1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .login-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .login-btn:hover {
+            background-color: #16a085;
+            transform: translateY(-3px);
+        }
+
+        /* Asosiy sahifa */
+        .dashboard-container {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .dashboard-container.active {
+            display: block;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.3s;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-small {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
+        }
+
+        .logout-btn {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* Storage info */
+        .storage-info {
+            font-size: 0.8rem;
+            color: #666;
+            padding: 5px 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            margin-left: 10px;
+        }
+
+        /* Asosiy kontent */
+        .main-content {
+            display: flex;
+            padding: 30px 0;
+            gap: 30px;
+        }
+
+        /* Profil paneli */
+        .profile-sidebar {
+            flex: 0 0 300px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            transition: transform 0.3s;
+        }
+
+        .profile-sidebar:hover {
+            transform: translateY(-5px);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            margin: 0 auto 15px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .profile-title {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .stat:hover {
+            background-color: #f8f9fa;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* Loyihalar qismi */
+        .projects-section {
+            flex: 1;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+        }
+
+        .add-project-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .add-project-btn:hover {
+            background-color: #16a085;
+            transform: translateY(-2px);
+        }
+
+        /* Loyihalar galereyasi */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-media-container {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .youtube-embed {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .media-type-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .project-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            flex: 1;
+        }
+
+        .delete-project-btn {
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 5px;
+            transition: transform 0.3s;
+        }
+
+        .delete-project-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .project-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background-color: #e8f4fc;
+            color: var(--primary-color);
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .tag:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .project-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .project-views,
+        .project-date {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .view-count {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Modal oynasi */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--danger-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .url-examples {
+            background-color: #f8f9fa;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .url-examples h4 {
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+
+        .url-examples ul {
+            padding-left: 20px;
+            color: #666;
+        }
+
+        .url-examples li {
+            margin-bottom: 5px;
+            word-break: break-all;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* Reyting qismi */
+        .ratings-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease 0.2s both;
+        }
+
+        .rating-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+
+        .rating-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .rating-item:last-child {
+            border-bottom: none;
+        }
+
+        .rating-category {
+            font-weight: 600;
+        }
+
+        .rating-stars {
+            color: #f1c40f;
+        }
+
+        /* Xabar ko'rsatish */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            max-width: 350px;
+            animation: slideInUp 0.3s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .notification.error {
+            background-color: var(--danger-color);
+        }
+
+        .notification.warning {
+            background-color: #f39c12;
+        }
+
+        /* Bo'sh loyihalar */
+        .empty-projects {
+            text-align: center;
+            padding: 50px 20px;
+            color: #888;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            grid-column: 1 / -1;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: var(--shadow);
+            }
+
+            50% {
+                box-shadow: 0 0 20px rgba(26, 188, 156, 0.3);
+            }
+
+            100% {
+                box-shadow: var(--shadow);
+            }
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        /* Storage indicator */
+        .storage-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            font-size: 0.85rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 999;
+        }
+
+        .storage-bar {
+            width: 100px;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .storage-fill {
+            height: 100%;
+            background: var(--accent-color);
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* Responsive dizayn */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .profile-sidebar {
+                flex: none;
+                width: 100%;
+            }
+
+            .storage-indicator {
+                bottom: 10px;
+                left: 10px;
+                right: 10px;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .login-box {
+                padding: 30px 20px;
+            }
+
+            .project-media-container {
+                height: 200px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .add-project-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Kirish sahifasi -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <div class="logo">
+                <i class="fas fa-database"></i>
+            </div>
+            <h1 class="login-title">LocalStorage Dasturchi</h1>
+            <p class="login-subtitle">Barcha ma'lumotlar brauzeringizda saqlanadi</p>
+            <button class="login-btn" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> Tizimga kirish
+            </button>
+        </div>
+    </div>
+
+    <!-- Storage indicator -->
+    <div class="storage-indicator" id="storageIndicator">
+        <div>
+            <strong>LocalStorage:</strong>
+            <span id="storageUsed">0 KB</span> / 5MB
+        </div>
+        <div class="storage-bar">
+            <div class="storage-fill" id="storageFill"></div>
+        </div>
+    </div>
+
+    <!-- Asosiy sahifa -->
+    <div class="dashboard-container" id="dashboard">
+        <!-- Sarlavha -->
+        <header>
+            <div class="container header-content">
+                <div class="logo-small">
+                    <i class="fas fa-database"></i> LocalStorage Kabinet
+                    <span class="storage-info" id="storageInfo">
+                        <i class="fas fa-hdd"></i> <span id="projectCount">0</span> loyiha
+                    </span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar" title="Profilni tahrirlash">U</div>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Chiqish
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Asosiy kontent -->
+        <div class="container">
+            <div class="main-content">
+                <!-- Profil paneli -->
+                <div class="profile-sidebar">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profileAvatar" title="Profil rasmini o'zgartirish">U</div>
+                        <h2 class="profile-name" id="profileName">Foydalanuvchi</h2>
+                        <p class="profile-title" id="profileTitle">Dasturchi</p>
+                        <p id="profileBio">LocalStorage bilan ishlaydigan kabinet</p>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-value" id="projectsCount">0</div>
+                            <div class="stat-label">Loyihalar</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="ratingValue">0.0</div>
+                            <div class="stat-label">Reyting</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="experienceValue">1</div>
+                            <div class="stat-label">Tajriba (yil)</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                        <h4 style="margin-bottom: 10px; color: var(--secondary-color);">
+                            <i class="fas fa-info-circle"></i> LocalStorage Ma'lumotlari
+                        </h4>
+                        <div style="font-size: 0.85rem; color: #666;">
+                            <div style="margin-bottom: 5px;">
+                                <strong>Saqlangan:</strong> <span id="lsProjectsCount">0</span> loyiha
+                            </div>
+                            <div style="margin-bottom: 5px;">
+                                <strong>Hajmi:</strong> <span id="lsDataSize">0 KB</span>
+                            </div>
+                            <button onclick="clearAllData()"
+                                style="margin-top: 10px; background: var(--danger-color); color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; width: 100%;">
+                                <i class="fas fa-trash"></i> Barchasini o'chirish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loyihalar qismi -->
+                <div class="projects-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Mening loyihalarim</h2>
+                        <button class="add-project-btn" id="addProjectBtn">
+                            <i class="fas fa-plus"></i> Loyiha qo'shish
+                        </button>
+                    </div>
+
+                    <!-- Loyihalar galereyasi -->
+                    <div class="projects-grid" id="projectsGrid">
+                        <!-- Loyihalar bu yerga yuklanadi -->
+                        <div class="empty-projects" id="emptyProjects">
+                            <div class="empty-icon">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            <h3>Hali loyihalar yo'q</h3>
+                            <p>Birinchi loyihangizni qo'shish uchun "Loyiha qo'shish" tugmasini bosing</p>
+                            <p style="font-size: 0.9rem; margin-top: 10px; color: #aaa;">
+                                <i class="fas fa-database"></i> Barcha loyihalar LocalStorage'da saqlanadi
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Reytinglar qismi -->
+                    <div class="ratings-section">
+                        <h2 class="section-title" style="margin-bottom: 20px;">Mening reytinglarim</h2>
+
+                        <div class="rating-item">
+                            <div class="rating-category">Kod sifatı</div>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+
+                        <div class="rating-item">
+                            <div class="rating-category">Ijodkorlik</div>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+
+                        <div class="rating-item">
+                            <div class="rating-category">Vaqtni boshqarish</div>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p>&copy; 2023 LocalStorage Dasturchi Kabineti</p>
+                <p style="font-size: 0.9rem; margin-top: 5px; opacity: 0.8;">
+                    Barcha ma'lumotlar brauzeringizning LocalStorage'ida saqlanadi
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loyiha qo'shish modali -->
+    <div class="modal" id="addProjectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Yangi loyiha qo'shish</h3>
+                <button class="close-modal" id="closeModalBtn">&times;</button>
+            </div>
+
+            <form id="projectForm">
+                <div class="form-group">
+                    <label class="form-label" for="projectTitle">Loyiha nomi *</label>
+                    <input type="text" class="form-input" id="projectTitle" required
+                        placeholder="Mening ajoyib loyiham">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="projectDescription">Loyiha tavsifi *</label>
+                    <textarea class="form-textarea" id="projectDescription" required
+                        placeholder="Loyiha haqida qisqacha ma'lumot..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="projectType">Media turi *</label>
+                    <select class="form-select" id="projectType">
+                        <option value="image">Rasm</option>
+                        <option value="video">Video</option>
+                        <option value="youtube">YouTube Video</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="projectMediaURL">Media URL manzili *</label>
+                    <input type="text" class="form-input" id="projectMediaURL"
+                        placeholder="https://example.com/image.jpg yoki https://youtube.com/watch?v=..." required>
+
+                    <div class="url-examples">
+                        <h4>Ishlaydigan URL namunalari:</h4>
+                        <ul>
+                            <li><strong>Rasmlar:</strong> https://images.unsplash.com/photo-1555099962-4199c345e5dd</li>
+                            <li><strong>Videolar:</strong>
+                                https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4</li>
+                            <li><strong>YouTube:</strong> https://www.youtube.com/watch?v=dQw4w9WgXcQ</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="projectTags">Teglar (vergul bilan ajrating)</label>
+                    <input type="text" class="form-input" id="projectTags" placeholder="HTML, CSS, JavaScript, React">
+                </div>
+
+                <div class="form-group"
+                    style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: 20px;">
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="saveToLocalStorage" checked style="width: auto;">
+                        <span>LocalStorage'ga saqlash</span>
+                    </label>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 5px; margin-left: 25px;">
+                        <i class="fas fa-info-circle"></i> Ma'lumotlar brauzeringizda saqlanadi
+                    </p>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-save"></i> LocalStorage'ga saqlash
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Xabar bildirishnoma -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationMessage">Xabar</span>
+    </div>
+
+    <script>
+        // ==================== LOCALSTORAGE KONFIGURATSIYASI ====================
+        const STORAGE_KEYS = {
+            USER: 'local_dev_user_data',
+            PROJECTS: 'local_dev_projects_data',
+            SETTINGS: 'local_dev_settings',
+            LOGIN_STATUS: 'local_dev_login_status'
+        };
+
+        // ==================== BOSHLANG'ICH O'ZGARUVCHILAR ====================
+        let user = {
+            name: "Foydalanuvchi",
+            title: "Dasturchi",
+            bio: "LocalStorage bilan ishlaydigan kabinet",
+            avatarLetter: "U",
+            totalProjects: 0,
+            rating: 0.0,
+            experience: 1,
+            joinedDate: new Date().toISOString().split('T')[0]
+        };
+
+        let projects = [];
+        let settings = {
+            darkMode: false,
+            autoSave: true,
+            notifications: true
+        };
+
+        // ==================== DOM ELEMENTLARI ====================
+        const loginPage = document.getElementById('loginPage');
+        const dashboard = document.getElementById('dashboard');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const addProjectBtn = document.getElementById('addProjectBtn');
+        const addProjectModal = document.getElementById('addProjectModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const projectForm = document.getElementById('projectForm');
+        const projectsGrid = document.getElementById('projectsGrid');
+        const emptyProjects = document.getElementById('emptyProjects');
+        const notification = document.getElementById('notification');
+        const notificationMessage = document.getElementById('notificationMessage');
+
+        // Storage elementlari
+        const storageIndicator = document.getElementById('storageIndicator');
+        const storageFill = document.getElementById('storageFill');
+        const storageUsed = document.getElementById('storageUsed');
+        const storageInfo = document.getElementById('storageInfo');
+        const projectCount = document.getElementById('projectCount');
+        const lsProjectsCount = document.getElementById('lsProjectsCount');
+        const lsDataSize = document.getElementById('lsDataSize');
+
+        // Profil elementlari
+        const userAvatar = document.getElementById('userAvatar');
+        const profileAvatar = document.getElementById('profileAvatar');
+        const profileName = document.getElementById('profileName');
+        const profileTitle = document.getElementById('profileTitle');
+        const profileBio = document.getElementById('profileBio');
+        const projectsCount = document.getElementById('projectsCount');
+        const ratingValue = document.getElementById('ratingValue');
+        const experienceValue = document.getElementById('experienceValue');
+
+        // ==================== SAHIFA YUKLANGANDA ====================
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('🎯 Sahifa yuklandi. LocalStorage tekshirilmoqda...');
+
+            // LocalStorage'dan barcha ma'lumotlarni yuklash
+            loadAllDataFromLocalStorage();
+
+            // Login holatini tekshirish
+            const isLoggedIn = localStorage.getItem(STORAGE_KEYS.LOGIN_STATUS) === 'true';
+            console.log('🔐 Login holati:', isLoggedIn);
+
+            if (isLoggedIn) {
+                showDashboard();
+                updateProfileInfo();
+                renderProjects();
+                updateStorageInfo();
+            } else {
+                showLoginPage();
+            }
+
+            // Storage o'zgarishlarini kuzatish
+            monitorLocalStorage();
+        });
+
+        // ==================== LOCALSTORAGE FUNKSIYALARI ====================
+
+        // Barcha ma'lumotlarni LocalStorage'dan yuklash
+        function loadAllDataFromLocalStorage() {
+            console.log('📥 LocalStorage\'dan ma\'lumotlar yuklanmoqda...');
+
+            // Foydalanuvchi ma'lumotlari
+            const savedUser = localStorage.getItem(STORAGE_KEYS.USER);
+            if (savedUser) {
+                try {
+                    user = JSON.parse(savedUser);
+                    console.log('✅ Foydalanuvchi ma\'lumotlari yuklandi:', user);
+                } catch (e) {
+                    console.error('❌ Foydalanuvchi ma\'lumotlarini o\'qishda xatolik:', e);
+                    createDefaultUser();
+                }
+            } else {
+                console.log('ℹ️ Foydalanuvchi ma\'lumotlari topilmadi, default yaratilmoqda...');
+                createDefaultUser();
+            }
+
+            // Loyihalar
+            const savedProjects = localStorage.getItem(STORAGE_KEYS.PROJECTS);
+            if (savedProjects) {
+                try {
+                    projects = JSON.parse(savedProjects);
+                    console.log(`✅ ${projects.length} ta loyiha yuklandi`);
+                } catch (e) {
+                    console.error('❌ Loyihalarni o\'qishda xatolik:', e);
+                    projects = [];
+                }
+            } else {
+                console.log('ℹ️ Loyihalar topilmadi, bo\'sh massiv yaratildi');
+                projects = [];
+            }
+
+            // Sozlamalar
+            const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+            if (savedSettings) {
+                try {
+                    settings = JSON.parse(savedSettings);
+                    console.log('✅ Sozlamalar yuklandi:', settings);
+                } catch (e) {
+                    console.error('❌ Sozlamalarni o\'qishda xatolik:', e);
+                }
+            }
+
+            // Demo loyihalar (agar bo'sh bo'lsa)
+            if (projects.length === 0) {
+                console.log('🎨 Demo loyihalar yaratilmoqda...');
+                createDemoProjects();
+                saveProjectsToLocalStorage();
+            }
+        }
+
+        // Foydalanuvchi ma'lumotlarini LocalStorage'ga saqlash
+        function saveUserToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
+                console.log('💾 Foydalanuvchi ma\'lumotlari saqlandi:', user);
+                updateStorageInfo();
+                return true;
+            } catch (e) {
+                console.error('❌ Foydalanuvchi ma\'lumotlarini saqlashda xatolik:', e);
+                showNotification('Xotira yetarli emas!', 'error');
+                return false;
+            }
+        }
+
+        // Loyihalarni LocalStorage'ga saqlash
+        function saveProjectsToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(projects));
+                console.log(`💾 ${projects.length} ta loyiha saqlandi`);
+                updateStorageInfo();
+                return true;
+            } catch (e) {
+                console.error('❌ Loyihalarni saqlashda xatolik:', e);
+                showNotification('Xotira yetarli emas!', 'error');
+                return false;
+            }
+        }
+
+        // Sozlamalarni LocalStorage'ga saqlash
+        function saveSettingsToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+                console.log('💾 Sozlamalar saqlandi:', settings);
+                updateStorageInfo();
+                return true;
+            } catch (e) {
+                console.error('❌ Sozlamalarni saqlashda xatolik:', e);
+                return false;
+            }
+        }
+
+        // Storage hajmini hisoblash
+        function calculateStorageUsage() {
+            let totalSize = 0;
+
+            // Barcha kalitlarni hisoblash
+            for (let key in STORAGE_KEYS) {
+                const value = localStorage.getItem(STORAGE_KEYS[key]);
+                if (value) {
+                    totalSize += (STORAGE_KEYS[key].length + value.length) * 2; // UTF-16
+                }
+            }
+
+            // KB ga o'tkazish
+            const sizeInKB = (totalSize / 1024).toFixed(2);
+            const maxSize = 5120; // 5MB = 5120KB
+            const percentage = (totalSize / (maxSize * 1024)) * 100;
+
+            return {
+                usedKB: sizeInKB,
+                percentage: Math.min(percentage, 100),
+                totalKB: maxSize
+            };
+        }
+
+        // Storage ma'lumotlarini yangilash
+        function updateStorageInfo() {
+            const storage = calculateStorageUsage();
+
+            // Progress bar
+            storageFill.style.width = storage.percentage + '%';
+            storageUsed.textContent = storage.usedKB + ' KB';
+
+            // Sahifadagi ma'lumotlar
+            projectCount.textContent = projects.length;
+            lsProjectsCount.textContent = projects.length;
+            lsDataSize.textContent = storage.usedKB + ' KB';
+
+            // Rang o'zgartirish
+            if (storage.percentage > 90) {
+                storageFill.style.background = 'var(--danger-color)';
+                storageIndicator.style.background = '#ffebee';
+            } else if (storage.percentage > 70) {
+                storageFill.style.background = '#f39c12';
+                storageIndicator.style.background = '#fff3cd';
+            } else {
+                storageFill.style.background = 'var(--accent-color)';
+                storageIndicator.style.background = 'white';
+            }
+
+            console.log(`💽 Storage: ${storage.usedKB}KB / ${storage.totalKB}KB (${storage.percentage.toFixed(1)}%)`);
+        }
+
+        // LocalStorage o'zgarishlarini kuzatish
+        function monitorLocalStorage() {
+            // Storage o'zgarishlarini kuzatish
+            window.addEventListener('storage', function (e) {
+                console.log('🔄 Storage o\'zgartirildi:', e.key);
+                if (e.key === STORAGE_KEYS.PROJECTS) {
+                    loadAllDataFromLocalStorage();
+                    renderProjects();
+                }
+            });
+
+            // Sahifadan chiqishda saqlash
+            window.addEventListener('beforeunload', function () {
+                console.log('🚪 Sahifadan chiqilmoqda...');
+                saveAllData();
+            });
+
+            // Har 30 sekundda avtosaqlash
+            setInterval(() => {
+                if (settings.autoSave) {
+                    saveAllData();
+                    console.log('🔄 Avtosaqlash amalga oshirildi');
+                }
+            }, 30000);
+        }
+
+        // Barcha ma'lumotlarni saqlash
+        function saveAllData() {
+            const userSaved = saveUserToLocalStorage();
+            const projectsSaved = saveProjectsToLocalStorage();
+            const settingsSaved = saveSettingsToLocalStorage();
+
+            if (userSaved && projectsSaved && settingsSaved) {
+                console.log('✅ Barcha ma\'lumotlar muvaffaqiyatli saqlandi');
+                return true;
+            }
+            return false;
+        }
+
+        // Barcha ma'lumotlarni o'chirish
+        function clearAllData() {
+            if (confirm("Haqiqatan ham barcha ma'lumotlarni o'chirmoqchimisiz?\nBu amalni bekor qilib bo'lmaydi!")) {
+                localStorage.removeItem(STORAGE_KEYS.USER);
+                localStorage.removeItem(STORAGE_KEYS.PROJECTS);
+                localStorage.removeItem(STORAGE_KEYS.SETTINGS);
+                localStorage.removeItem(STORAGE_KEYS.LOGIN_STATUS);
+
+                // Default qiymatlarga qaytarish
+                createDefaultUser();
+                projects = [];
+                createDemoProjects();
+
+                // Sahifani yangilash
+                updateProfileInfo();
+                renderProjects();
+                updateStorageInfo();
+
+                showNotification("Barcha ma'lumotlar o'chirildi va demo loyihalar yaratildi", 'warning');
+            }
+        }
+
+        // ==================== ASOSIY FUNKSIYALAR ====================
+
+        // Login tugmasi
+        loginBtn.addEventListener('click', function () {
+            console.log('🔑 Login bosildi');
+            localStorage.setItem(STORAGE_KEYS.LOGIN_STATUS, 'true');
+            showDashboard();
+            updateProfileInfo();
+            renderProjects();
+            updateStorageInfo();
+            showNotification("LocalStorage kabinetiga xush kelibsiz!");
+        });
+
+        // Logout tugmasi
+        logoutBtn.addEventListener('click', function () {
+            console.log('🚪 Logout bosildi');
+            localStorage.setItem(STORAGE_KEYS.LOGIN_STATUS, 'false');
+
+            // Ma'lumotlarni saqlash
+            saveAllData();
+
+            showLoginPage();
+            showNotification("Chiqish muvaffaqiyatli amalga oshirildi");
+        });
+
+        // Loyiha qo'shish modalini ochish
+        addProjectBtn.addEventListener('click', function () {
+            console.log("➕ Loyiha qo'shish modali ochildi");
+            addProjectModal.classList.add('active');
+
+            // Yangi ID generatsiya qilish
+            const newId = Date.now();
+            document.getElementById('projectTitle').focus();
+        });
+
+        // Modalni yopish
+        closeModalBtn.addEventListener('click', function () {
+            addProjectModal.classList.remove('active');
+            projectForm.reset();
+        });
+
+        // Loyiha formasi
+        projectForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            console.log('📝 Loyiha formasi yuborildi');
+
+            // Forma ma'lumotlarini olish
+            const title = document.getElementById('projectTitle').value.trim();
+            const description = document.getElementById('projectDescription').value.trim();
+            const mediaType = document.getElementById('projectType').value;
+            let mediaUrl = document.getElementById('projectMediaURL').value.trim();
+            const tagsInput = document.getElementById('projectTags').value.trim();
+            const saveToLS = document.getElementById('saveToLocalStorage').checked;
+
+            // Validatsiya
+            if (!title || !description || !mediaUrl) {
+                showNotification("Iltimos, barcha maydonlarni to'ldiring", "error");
+                return;
+            }
+
+            if (!isValidUrl(mediaUrl)) {
+                showNotification("Noto'g'ri URL manzili", "error");
+                return;
+            }
+
+            // YouTube URL ni convert qilish
+            if (mediaType === 'youtube') {
+                mediaUrl = convertYouTubeUrl(mediaUrl);
+            }
+
+            // Teglarni massivga aylantirish
+            const tags = tagsInput ? tagsInput.split(',').map(tag => tag.trim()).filter(tag => tag) : [];
+
+            // Yangi loyiha yaratish
+            const newProject = {
+                id: Date.now(),
+                title: title,
+                description: description,
+                mediaType: mediaType,
+                mediaUrl: mediaUrl,
+                tags: tags,
+                date: new Date().toLocaleDateString('uz-UZ', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }),
+                views: 0,
+                timestamp: Date.now(),
+                savedToLocalStorage: saveToLS
+            };
+
+            // LocalStorage'ga saqlash
+            if (saveToLS) {
+                projects.unshift(newProject);
+                const saved = saveProjectsToLocalStorage();
+
+                if (saved) {
+                    renderProjects();
+                    updateProjectCount();
+                    showNotification(`"${title}" loyihasi LocalStorage'ga saqlandi!`);
+
+                    // Formani tozalash va modalni yopish
+                    projectForm.reset();
+                    addProjectModal.classList.remove('active');
+                } else {
+                    showNotification("Saqlashda xatolik yuz berdi", "error");
+                }
+            } else {
+                // Faqat vaqtinchalik ko'rsatish
+                projects.unshift(newProject);
+                renderProjects();
+                updateProjectCount();
+                showNotification(`"${title}" loyihasi qo'shildi (vaqtinchalik)`, "warning");
+
+                projectForm.reset();
+                addProjectModal.classList.remove('active');
+            }
+        });
+
+        // ==================== YORDAMCHI FUNKSIYALAR ====================
+
+        // URL ni tekshirish
+        function isValidUrl(string) {
+            try {
+                const url = new URL(string);
+                return url.protocol === "http:" || url.protocol === "https:";
+            } catch (_) {
+                return false;
+            }
+        }
+
+        // YouTube URL ni convert qilish
+        function convertYouTubeUrl(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11)
+                ? `https://www.youtube.com/embed/${match[2]}`
+                : url;
+        }
+
+        // Demo loyihalar yaratish
+        function createDemoProjects() {
+            const demos = [
+                {
+                    id: 1,
+                    title: "LocalStorage Dashboard",
+                    description: "LocalStorage bilan ishlaydigan interaktiv dashboard",
+                    mediaType: "image",
+                    mediaUrl: "https://images.unsplash.com/photo-1555099962-4199c345e5dd?w=800&auto=format&fit=crop",
+                    tags: ["LocalStorage", "JavaScript", "Dashboard"],
+                    date: new Date().toLocaleDateString('uz-UZ'),
+                    views: 156,
+                    timestamp: Date.now() - 86400000,
+                    savedToLocalStorage: true
+                },
+                {
+                    id: 2,
+                    title: "Video Player Project",
+                    description: "HTML5 Video Player with custom controls",
+                    mediaType: "video",
+                    mediaUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+                    tags: ["HTML5", "Video", "JavaScript"],
+                    date: new Date().toLocaleDateString('uz-UZ'),
+                    views: 89,
+                    timestamp: Date.now() - 172800000,
+                    savedToLocalStorage: true
+                },
+                {
+                    id: 3,
+                    title: "YouTube Integration Demo",
+                    description: "YouTube API integration for video playback",
+                    mediaType: "youtube",
+                    mediaUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+                    tags: ["YouTube API", "Embed", "JavaScript"],
+                    date: new Date().toLocaleDateString('uz-UZ'),
+                    views: 234,
+                    timestamp: Date.now() - 259200000,
+                    savedToLocalStorage: true
+                }
+            ];
+
+            projects = [...demos];
+            console.log(`🎨 ${demos.length} ta demo loyiha yaratildi`);
+        }
+
+        // Default foydalanuvchi yaratish
+        function createDefaultUser() {
+            user = {
+                name: "Foydalanuvchi",
+                title: "Dasturchi",
+                bio: "LocalStorage bilan ishlaydigan kabinet",
+                avatarLetter: "U",
+                totalProjects: 0,
+                rating: 0.0,
+                experience: 1,
+                joinedDate: new Date().toISOString().split('T')[0]
+            };
+            saveUserToLocalStorage();
+        }
+
+        // Loyihani o'chirish
+        function deleteProject(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+
+            if (confirm(`"${project.title}" loyihasini o'chirmoqchimisiz?`)) {
+                projects = projects.filter(p => p.id !== id);
+
+                // LocalStorage'dan o'chirish
+                if (project.savedToLocalStorage) {
+                    saveProjectsToLocalStorage();
+                    showNotification("Loyiha LocalStorage'dan o'chirildi");
+                } else {
+                    showNotification("Loyiha o'chirildi (vaqtinchalik)", "warning");
+                }
+
+                renderProjects();
+                updateProjectCount();
+            }
+        }
+
+        // Ko'rishlar sonini oshirish
+        function incrementView(id) {
+            const project = projects.find(p => p.id === id);
+            if (project) {
+                project.views++;
+                if (project.savedToLocalStorage) {
+                    saveProjectsToLocalStorage();
+                }
+                renderProjects();
+            }
+        }
+
+        // ==================== UI FUNKSIYALARI ====================
+
+        // Login sahifasini ko'rsatish
+        function showLoginPage() {
+            loginPage.classList.remove('hidden');
+            dashboard.classList.remove('active');
+            storageIndicator.style.display = 'none';
+        }
+
+        // Dashboardni ko'rsatish
+        function showDashboard() {
+            loginPage.classList.add('hidden');
+            dashboard.classList.add('active');
+            storageIndicator.style.display = 'flex';
+        }
+
+        // Profil ma'lumotlarini yangilash
+        function updateProfileInfo() {
+            userAvatar.textContent = user.avatarLetter;
+            profileAvatar.textContent = user.avatarLetter;
+            profileName.textContent = user.name;
+            profileTitle.textContent = user.title;
+            profileBio.textContent = user.bio;
+            projectsCount.textContent = user.totalProjects;
+            ratingValue.textContent = user.rating;
+            experienceValue.textContent = user.experience;
+        }
+
+        // Loyihalar sonini yangilash
+        function updateProjectCount() {
+            user.totalProjects = projects.length;
+            user.rating = projects.length > 0 ? (4 + Math.min(projects.length * 0.1, 1)).toFixed(1) : "0.0";
+            user.experience = Math.max(1, Math.floor(projects.length / 10) + 1);
+
+            updateProfileInfo();
+            saveUserToLocalStorage();
+        }
+
+        // Loyihalarni render qilish
+        function renderProjects() {
+            projectsGrid.innerHTML = '';
+
+            if (projects.length === 0) {
+                emptyProjects.style.display = 'block';
+                projectsGrid.appendChild(emptyProjects);
+                return;
+            }
+
+            emptyProjects.style.display = 'none';
+
+            // Sanasiga qarab tartiblash
+            projects.sort((a, b) => b.timestamp - a.timestamp);
+
+            // Har bir loyihani qo'shish
+            projects.forEach(project => {
+                const projectCard = document.createElement('div');
+                projectCard.className = 'project-card';
+                projectCard.setAttribute('data-id', project.id);
+
+                // Media elementini yaratish
+                let mediaElement = '';
+                if (project.mediaType === 'youtube') {
+                    mediaElement = `
+                        <iframe 
+                            class="youtube-embed" 
+                            src="${project.mediaUrl}" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen
+                            loading="lazy">
+                        </iframe>
+                    `;
+                } else if (project.mediaType === 'video') {
+                    mediaElement = `
+                        <video class="project-video" controls playsinline>
+                            <source src="${project.mediaUrl}" type="video/mp4">
+                            Video elementini qo'llab-quvvatlamaydi.
+                        </video>
+                    `;
+                } else {
+                    mediaElement = `
+                        <img 
+                            src="${project.mediaUrl}" 
+                            alt="${project.title}" 
+                            class="project-image" 
+                            loading="lazy"
+                            onerror="this.src='https://images.unsplash.com/photo-1555099962-4199c345e5dd?w=600&auto=format&fit=crop'">
+                    `;
+                }
+
+                // Media type badge
+                let typeBadge = '';
+                if (project.mediaType === 'youtube') {
+                    typeBadge = '<i class="fab fa-youtube"></i> YouTube';
+                } else if (project.mediaType === 'video') {
+                    typeBadge = '<i class="fas fa-video"></i> Video';
+                } else {
+                    typeBadge = '<i class="fas fa-image"></i> Rasm';
+                }
+
+                // Storage icon
+                const storageIcon = project.savedToLocalStorage
+                    ? '<i class="fas fa-database" style="color: var(--accent-color); margin-left: 5px;" title="LocalStorage\'da saqlangan"></i>'
+                    : '<i class="fas fa-clock" style="color: #f39c12; margin-left: 5px;" title="Vaqtinchalik saqlangan"></i>';
+
+                // Teglar
+                const tagsHtml = project.tags.map(tag => `<span class="tag">#${tag}</span>`).join('');
+
+                projectCard.innerHTML = `
+                    <div class="project-media-container" onclick="incrementView(${project.id})">
+                        ${mediaElement}
+                        <div class="media-type-badge">
+                            ${typeBadge} ${storageIcon}
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-header">
+                            <h3 class="project-title">${project.title}</h3>
+                            <button class="delete-project-btn" onclick="deleteProject(${project.id})" title="O'chirish">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <p class="project-desc">${project.description}</p>
+                        <div class="project-tags">
+                            ${tagsHtml || '<span class="tag" style="opacity:0.5">Teglar yo\'q</span>'}
+                        </div>
+                        <div class="project-footer">
+                            <div class="project-views">
+                                <i class="fas fa-eye"></i> <span class="view-count">${project.views}</span> ko'rish
+                            </div>
+                            <div class="project-date">
+                                <i class="far fa-calendar"></i> ${project.date}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                projectsGrid.appendChild(projectCard);
+            });
+
+            updateProjectCount();
+        }
+
+        // Bildirishnoma ko'rsatish
+        function showNotification(message, type = "success") {
+            notificationMessage.textContent = message;
+
+            const icon = notification.querySelector('i');
+            if (type === "error") {
+                notification.className = 'notification error';
+                icon.className = 'fas fa-exclamation-circle';
+            } else if (type === "warning") {
+                notification.className = 'notification warning';
+                icon.className = 'fas fa-exclamation-triangle';
+            } else {
+                notification.className = 'notification';
+                icon.className = 'fas fa-check-circle';
+            }
+
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // ==================== GLOBAL FUNKSIYALAR ====================
+        window.deleteProject = deleteProject;
+        window.incrementView = incrementView;
+        window.clearAllData = clearAllData;
+
+        // Modal tashqarisiga bosilganda yopish
+        window.addEventListener('click', function (e) {
+            if (e.target === addProjectModal) {
+                addProjectModal.classList.remove('active');
+                projectForm.reset();
+            }
+        });
+
+        // ESC tugmasi bosilganda modalni yopish
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                addProjectModal.classList.remove('active');
+                projectForm.reset();
+            }
+        });
+
+        // Dastlabki render
+        renderProjects();
+        updateStorageInfo();
+    </script>
+</body>
+
+</html>

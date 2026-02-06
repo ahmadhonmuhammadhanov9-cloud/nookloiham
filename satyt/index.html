@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoocK</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@100..900&family=Tektur:wght@400..900&family=Vend+Sans:ital,wght@0,300..700;1,300..700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <div class="container">
+    <header class="navbar">
+      <p class="logo">NoocK</p>
+      <nav class="nav-links">
+        <a href="#home-page">Home</a>
+        <a href="#works-page">How it works</a>
+        <a href="">Find developers</a>
+        <a href="">Become and mentor</a>
+      </nav>
+      <div class="btns">
+        <button class="login">Login</button>
+        <button class="sign">Sign up</button>
+      </div>
+    </header>
+    <section id="home-page">
+      <div class="ota">
+        <div class="box-1">
+          <div class="box-1-child">
+            <p class="sos-1"><a>NoocK bilan birga!</a>Ishonchli hamkorlik</p>
+            <p class="sos-child-1">
+              Mijoz va dasturchilarni hamkorligi NoocK yordamida yanada
+              ishonchliroq
+            </p>
+            <div class="box-1-btns">
+              <a class="dev-1" href="./das/das.html">Dasturchi bo'l</a>
+              <a class="ham-1" href="./ham/ham.html">Mijoz bo'l</a>
+            </div>
+          </div>
+        </div>
+        <div class="box-2"></div>
+      </div>
+    </section>
+    <section id="works-page">
+      <a class="howtext" href="#">How it works
+        <p>NoocK Platformasi qanday ishlaydi?</p>
+      </a>
+      <div class="works-child">
+        <div class="worbar">
+          <div class="box">1</div>
+          <div class="box">2</div>
+          <div class="box">3</div>
+        </div>
+
+        <div class="main-wor">
+          <div class="arg">
+            <p class="mmm">Loyihani e'lon qilish</p>
+            <div class="arg-argum">
+              <div class="main-img-1"></div>
+              <div class="main-arg">
+                Loyihangiz haqida qisqacha ma'lumot kiriting va e'lon qiib,
+                dasturchilar e'tiboriga havola qiling.
+              </div>
+              <button id="eln" class="lolo">Elon berish</button>
+            </div>
+          </div>
+          <div class="arg">
+            <p class="mmm">Hamkor topish</p>
+            <div class="arg-argum">
+              <div class="main-img-2"></div>
+              <div class="main-arg">
+                Mos keladigan dasturchilar bilan bog'laning, shartlarni
+                keliship olish va hamkorlik qilishni boshlang.
+              </div>
+              <button id="pusk" class="lolo">Dasturchi topish</button>
+            </div>
+          </div>
+          <div class="arg">
+            <p class="mmm">Xavfsiz topshirish va to'lov</p>
+            <div class="arg-argum">
+              <div class="main-img-3"></div>
+              <div class="main-arg">
+                Ishingiz muvaffaqiyatli yakunlang va xavfsiz to'lov orqali
+                loyiha topshirishni yakunlang
+              </div>
+              <button id="olol" class="lolo">Loihani olish</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- modallar -->
+
+    <div class="modal-login">
+      <div class="modal-miror-login">
+        <span class="lose-1"><i class="fa-solid fa-circle-xmark"></i></span>
+        <p class="form-text">Hisobga kirish</p>
+        <form class="Myform-login">
+          <label for="">Ism</label>
+          <input class="ism-1" type="text" placeholder="Ism kiriting..." />
+          <label for="">Parol</label>
+          <input class="parol-1" type="password" placeholder="Prol kiriting..." />
+          <button class="submit" type="submit">
+            Yuborish<i class="fa-solid fa-paper-plane"></i>
+          </button>
+          <p class="sss">Hisobingiz yo'qmi <a href="">Hisob ochish</a></p>
+          <p class="erortext-1"></p>
+        </form>
+      </div>
+    </div>
+    <div class="modal-sign">
+      <div class="modal-miror-sign">
+        <span class="lose-2"><i class="fa-solid fa-circle-xmark"></i></span>
+        <p class="form-text-2">Hisob yaratish</p>
+        <form class="myform-sign">
+          <label for="">Ism</label>
+          <input class="ism-2" type="text" placeholder="Ism kiriting..." />
+          <label for="">Email</label>
+          <input class="email-2" type="email" placeholder="Email kiriting..." />
+          <label class="parol-2" for="">Parol</label>
+          <input class="parol-2" type="password" placeholder="Parol kiriting..." />
+          <button class="submit-2" type="submit">
+            Yuborish<i class="fa-solid fa-paper-plane"></i>
+          </button>
+          <p class="lll">Hisobingiz bormi <a href="">Kirish</a></p>
+          <p class="erortext-2"></p>
+        </form>
+      </div>
+    </div>
+    <div class="modal-elon">
+      <div class="modal-miror-elon">
+        <span class="lose-3"><i class="fa-solid fa-circle-xmark"></i></span>
+        <div class="skot">
+          <p>E'lon berish</p>
+        </div>
+        <div class="forms">
+          <form class="elon-form-1">
+            <label for="">Projeckt Nomi</label>
+            <input type="text" placeholder="Loihangiz Nomini kiting.." />
+            <label for="">Loiha tavsifi</label>
+            <textarea placeholder="Loihangiz tavsifini kiriting.."></textarea>
+            <select>
+              <option value="">Frontend</option>
+              <option value="">Backend</option>
+              <option value="">Frontend + Backend (fullstack)</option>
+            </select>
+          </form>
+          <form class="elon-form-2">
+            <label for="">Mablag'ingiz</label>
+            <select>
+              <option value="">50$ - 100$</option>
+              <option value="">100$ - 500$</option>
+              <option value="">500% - 1000$</option>
+            </select>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="modal-elon">
+      <div class="modal-miror-elon">
+        <span class="lose-3"><i class="fa-solid fa-circle-xmark"></i></span>
+      </div>
+    </div>
+    <div class="modal-elon">
+      <div class="modal-miror-elon">
+        <span class="lose-3"><i class="fa-solid fa-circle-xmark"></i></span>
+      </div>
+    </div>
+  </div>
+  <script src="./tor.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</body>
+
+</html>
